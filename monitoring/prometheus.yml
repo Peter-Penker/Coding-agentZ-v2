@@ -1,0 +1,15 @@
+# Prometheus 抓取配置：抓取 Coding-agentZ 在本机暴露的 /metrics。
+# 用法：prometheus --config.file=monitoring/prometheus.yml
+# Windows 主机跑 agent、Prometheus 跑在 Docker 时，用 host.docker.internal:9100 访问主机端口。
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: coding-agentz
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - host.docker.internal:9100   # agent 进程 PROMETHEUS_PORT=9100
+        labels:
+          service: coding-agentz-v2

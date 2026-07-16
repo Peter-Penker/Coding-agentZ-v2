@@ -1,0 +1,65 @@
+{
+  "title": "Coding-agentZ 多智能体监控",
+  "uid": "coding-agentz",
+  "schemaVersion": 39,
+  "version": 1,
+  "tags": ["coding-agentz", "swe-bench"],
+  "time": { "from": "now-30m", "to": "now" },
+  "datasource": { "type": "prometheus", "uid": "prometheus" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Token 用量（累计，按 input/output）",
+      "type": "stat",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 6 },
+      "fieldConfig": { "defaults": { "unit": "short" } },
+      "targets": [
+        { "expr": "sum(agentz_tokens_total{kind=\"input\"})", "legendFormat": "input", "refId": "A" },
+        { "expr": "sum(agentz_tokens_total{kind=\"output\"})", "legendFormat": "output", "refId": "B" }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "累计推理成本（USD 估算）",
+      "type": "stat",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 6 },
+      "fieldConfig": { "defaults": { "unit": "currencyUSD", "thresholds": { "mode": "absolute", "steps": [] } } },
+      "targets": [
+        { "expr": "agentz_cost_usd_total", "legendFormat": "cost", "refId": "A" }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "各阶段延迟 p95（秒）",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "fieldConfig": { "defaults": { "unit": "s" } },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le, stage) (rate(agentz_stage_latency_seconds_bucket[5m])))",
+          "legendFormat": "{{stage}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "工具调用速率（按 tool）",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "sum by (tool) (rate(agentz_tool_calls_total[5m]))", "legendFormat": "{{tool}} 调用", "refId": "A" },
+        { "expr": "sum by (tool) (rate(agentz_tool_failures_total[5m]))", "legendFormat": "{{tool}} 失败", "refId": "B" }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Token 用量速率（按 kind）",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "sum by (kind) (rate(agentz_tokens_total[5m]))", "legendFormat": "{{kind}}", "refId": "A" }
+      ]
+    }
+  ]
+}

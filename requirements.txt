@@ -1,0 +1,10 @@
+# 核心运行依赖（轻量）
+openai-agents>=0.0.20
+openai>=1.50.0
+datasets>=2.14.0
+python-dotenv>=1.0.0
+pytest>=7.0.0
+mcp>=1.0.0
+
+# 评测/判分（重型，Docker 判分时需要；首次可单独安装）
+# swebench>=2.0.0

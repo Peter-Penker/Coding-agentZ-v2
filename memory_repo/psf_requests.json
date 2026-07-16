@@ -1,0 +1,18 @@
+{
+  "repo": "psf/requests",
+  "hot_files": [
+    "requests/models.py",
+    "requests/adapters.py",
+    "models.py",
+    "adapters.py",
+    "sessions.py",
+    "requests/packages/urllib3/request.py",
+    "requests/sessions.py",
+    "requests/auth.py",
+    "requests/packages/urllib3/util/url.py"
+  ],
+  "common_failures": [
+    "PATCH_WRONG"
+  ],
+  "test_hints": []
+}
